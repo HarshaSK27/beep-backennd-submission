@@ -1,0 +1,7 @@
+- City aliases were case-sensitive; normalized whitespace/case before `CITY_ALIASES` lookup.
+- Experience ranges previously used the wrong number; `min_years` now parses the first (lowest) numeric value.
+- Duplicate detection was case-sensitive and kept tracking URLs; `dedupe` normalizes fields, city aliases, and strips `utm_*`/tracking params.
+- Added `search(jobs, city=None, role_contains=None, fresher_only=True)` in `jobfeed/feed.py` sorted newest first.
+- Added FastAPI `GET /jobs` (and `GET /` health check) in `main.py`, plus `pyproject.toml` and `tests/test_search.py`.
+- Fixed broken newline escapes in `requirements.txt`; kept `tests/test_feed.py` untouched.
+- Nothing in the starter logic was discarded beyond replacing broken parsing/filtering behavior; not yet deployed publicly.
